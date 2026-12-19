@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.1](https://github.com/rtuszik/starwarden/compare/v1.5.0...v1.5.1) (2026-12-19)
+
+
+### Bug Fixes
+
+* **deps:** update dependency tqdm to v4.70.2 ([#222](https://github.com/rtuszik/starwarden/issues/222)) ([092a256](https://github.com/rtuszik/starwarden/commit/092a25630a3feaace0d8312ef2917ba55eae5f08))
+
 ## [1.5.0](https://github.com/rtuszik/starwarden/compare/v1.4.0...v1.5.0) (2026-11-17)
 
 
