@@ -1,5 +1,24 @@
-FROM ghcr.io/astral-sh/uv:0.14.0-trixie-slim
+FROM ghcr.io/astral-sh/uv:0.14.0-python3.13-trixie-slim AS builder
 
+ENV UV_COMPILE_BYTECODE=1 \
+    UV_LINK_MODE=copy \
+    UV_PYTHON_DOWNLOADS=0
+
+WORKDIR /app
+
+RUN --mount=type=cache,target=/root/.cache/uv \
+    --mount=type=bind,source=uv.lock,target=uv.lock \
+    --mount=type=bind,source=pyproject.toml,target=pyproject.toml \
+    uv sync --locked --no-dev --no-install-project
+
+COPY pyproject.toml uv.lock README.md ./
+COPY starwarden ./starwarden
+
+RUN --mount=type=cache,target=/root/.cache/uv \
+    uv sync --locked --no-dev --no-editable
+
+
+FROM python:3.13-slim-trixie
 
 ENV PYTHONUNBUFFERED=1
 ENV GITHUB_TOKEN=""
@@ -19,11 +38,12 @@ ENV OPT_TAG_CUSTOM=false
 
 WORKDIR /app
 
-RUN apt-get update && apt-get install -y cron && rm -rf /var/lib/apt/lists/*
+RUN apt-get update && apt-get install -y --no-install-recommends cron && rm -rf /var/lib/apt/lists/*
 
-COPY . .
+COPY --from=builder /app/.venv /app/.venv
+COPY starwarden.py ./
 
-RUN /usr/local/bin/uv sync --locked
+ENV PATH="/app/.venv/bin:$PATH"
 
 # Create a cron job file
 RUN echo '#!/bin/sh' > /app/cron_job.sh && \

@@ -10,7 +10,6 @@ dependencies = [
   "python-dotenv==1.2.4",
   "requests==2.33.0",
   "rich==15.0.0",
-  "tqdm==4.70.2",
 ]
 
 [project.scripts]

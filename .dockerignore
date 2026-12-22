@@ -1,0 +1,17 @@
+.git
+.github
+.venv
+.ruff_cache
+.pytest_cache
+**/__pycache__
+**/*.pyc
+**/*.log
+.env
+.env.*
+tests
+Dockerfile
+docker-compose.yml
+.pre-commit-config.yaml
+CHANGELOG.md
+CONTRIBUTING.md
+CLAUDE.md
