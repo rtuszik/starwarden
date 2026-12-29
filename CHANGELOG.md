@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.5.2](https://github.com/rtuszik/starwarden/compare/v1.5.1...v1.5.2) (2026-12-29)
+
+
+### Bug Fixes
+
+* **deps:** update dependency python-dotenv to v1.2.5 ([#228](https://github.com/rtuszik/starwarden/issues/228)) ([2f17ab4](https://github.com/rtuszik/starwarden/commit/2f17ab46cd4f6e29893fbfcbcf17ed9643a38526))
+
 ## [1.5.1](https://github.com/rtuszik/starwarden/compare/v1.5.0...v1.5.1) (2026-12-21)
 
 
